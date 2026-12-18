@@ -1,0 +1,29 @@
+DROP TABLE IF EXISTS entries;
+--> statement-breakpoint
+DROP TABLE IF EXISTS entry_details;
+--> statement-breakpoint
+CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+--> statement-breakpoint
+CREATE TABLE diary (id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT NOT NULL, mood TEXT NOT NULL DEFAULT '', content TEXT NOT NULL, created_at INTEGER NOT NULL);
+--> statement-breakpoint
+CREATE TABLE schedule (id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT NOT NULL, time TEXT NOT NULL DEFAULT '', title TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0);
+--> statement-breakpoint
+CREATE TABLE weights (id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT NOT NULL, kg REAL NOT NULL);
+--> statement-breakpoint
+CREATE TABLE ledger (id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT NOT NULL, kind TEXT NOT NULL, category TEXT NOT NULL, amount REAL NOT NULL, note TEXT NOT NULL DEFAULT '');
+--> statement-breakpoint
+CREATE TABLE posts (id INTEGER PRIMARY KEY AUTOINCREMENT, content TEXT NOT NULL, tag TEXT NOT NULL DEFAULT '', likes INTEGER NOT NULL DEFAULT 0, liked INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);
+--> statement-breakpoint
+CREATE TABLE tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT NOT NULL, title TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, rewarded INTEGER NOT NULL DEFAULT 0);
+--> statement-breakpoint
+CREATE TABLE gacha_items (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, rarity TEXT NOT NULL, icon TEXT NOT NULL, created_at INTEGER NOT NULL);
+--> statement-breakpoint
+CREATE TABLE pet (id INTEGER PRIMARY KEY, name TEXT NOT NULL DEFAULT '团子', hunger REAL NOT NULL DEFAULT 70, mood REAL NOT NULL DEFAULT 70, energy REAL NOT NULL DEFAULT 70, exp INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL DEFAULT 0);
+--> statement-breakpoint
+CREATE TABLE habits (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL);
+--> statement-breakpoint
+CREATE TABLE habit_checks (id INTEGER PRIMARY KEY AUTOINCREMENT, habit_id INTEGER NOT NULL, date TEXT NOT NULL);
+--> statement-breakpoint
+CREATE TABLE chat (id INTEGER PRIMARY KEY AUTOINCREMENT, role TEXT NOT NULL, character TEXT NOT NULL, content TEXT NOT NULL, created_at INTEGER NOT NULL);
+--> statement-breakpoint
+CREATE TABLE cache (key TEXT PRIMARY KEY, json TEXT NOT NULL, fetched_at INTEGER NOT NULL);

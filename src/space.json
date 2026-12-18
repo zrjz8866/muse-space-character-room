@@ -1,0 +1,8 @@
+{
+  "description": "A character room homepage space with diary, schedule, private feed, wardrobe and mini-games.",
+  "entry": "client/dist/index.html",
+  "name": "角色房间主页",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "jiao-se-fang-jian-zhu-ye"
+}
